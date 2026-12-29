@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this code or these tables, please cite the manuscript and this repository."
-title: "AI weather forecasts, delivery notice and ordering rules in irrigation: code and result tables"
+title: "AI weather forecasts and water delivery rules in irrigation: code and result tables"
 type: software
 authors:
   - family-names: "El-Naggar"

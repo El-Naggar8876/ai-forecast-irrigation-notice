@@ -1,8 +1,8 @@
-# AI weather forecasts, delivery notice and ordering rules in irrigation
+# AI weather forecasts and water delivery rules in irrigation
 
 Code and result tables for the manuscript
 
-> El-Naggar, A.G. Delivery notice and ordering rules shape the value of AI weather forecasts for irrigation worldwide. Manuscript prepared for submission.
+> El-Naggar, A.G. Water delivery rules shape the value of AI weather forecasts for irrigation from field to global scale. Manuscript prepared for submission.
 
 The study simulates daily irrigation orders with a root-zone water balance (FAO-56) in 31,738 grid cells, at 7,018 rain gauges and in twelve field seasons. It compares five sources of information on rain (no rain expected, average rain, a physics-based forecast, an AI forecast and a perfect forecast) under four forms of water delivery (on demand, final orders placed one to five days ahead, orders that can be withdrawn, and fixed turns).
 
@@ -22,13 +22,13 @@ The study simulates daily irrigation orders with a root-zone water balance (FAO-
 | 1. Study cells | `grid.py`, `cells.py` |
 | 2. Downloads | `dl_wapor.py`, `dl_pcp.py`, `dl_pcp2.py` (reference rain and ET0), `dl_fc.py` (AIFS and IFS), `dl_ep.py` (ensembles), `dl_wb.py` (WeatherBench 2), `dl_era5.py`, `dl_clim.py` (average rain), `ghcnd2.py`, `dl_ghcnh.py` (rain gauges), `dl_field.py` (forecasts at the field sites) |
 | 3. Preparation | `prep_e1.py`, `mk.py`, `ghcnh_parse.py`, `ghcnh_parse2.py` |
-| 4. Decision model | `engine.py` (orders with notice), `engine2.py` (withdrawal, ponded rice), `engine3.py` (fixed turns, growth stages); `verify.py` compares `engine.py` with a separate implementation in plain Python |
-| 5. Grid experiments | `e1.py`, `e2.py`, `e3.py`, `cpc.py`, `clim_refs.py`, `nr1.py`, `revision_runs.py`, `rice.py`, `smooth_ifs.py` |
-| 6. Rain gauges | `gauge2.py`, `gauge3.py`, `gauge3_rules.py` |
+| 4. Decision model | `engine.py` (orders with notice), `engine2.py` (withdrawal, ponded rice), `engine3.py` (fixed turns, growth stages); `verify.py` and `verify_rules.py` compare them with a separate implementation in plain Python |
+| 5. Grid experiments | `e1.py`, `e2.py`, `e3.py`, `cpc.py`, `clim_refs.py`, `nr1.py`, `revision_runs.py`, `rice.py`, `smooth_ifs.py`, `era5_rain_only.py` |
+| 6. Rain gauges | `gauge2.py`, `gauge3.py`, `gauge3_rules.py`, `gauge_satellite.py` |
 | 7. Field seasons | `field.py`, `field_run.py`, `field3.py` |
-| 8. Statistics and figures | `skill.py`, `stats5.py`, `gauge3_post.py`, `source5.py`, `ens_check2.py`, `figures.py` |
+| 8. Statistics and figures | `skill.py`, `stats5.py`, `leads.py`, `gauge3_post.py`, `source5.py`, `ens_check2.py`, `figures.py` |
 
-`wb.py` and `fc.py` read the WeatherBench 2 and ECMWF archives, and `agg.py` and `post.py` hold functions that several scripts share. Python 3.11 or later is needed; the packages are listed in `requirements.txt`. Run the scripts from the `code/` folder.
+`wb.py` and `fc.py` read the WeatherBench 2 and ECMWF archives, and `agg.py` and `post.py` hold functions that several scripts share. Python 3.11 or later is needed; the packages are listed in `requirements.txt`. Run the scripts from the `code/` folder. In `figures.py`, `figS1`, `figS2` and `figS3` draw the supplementary figures S2, S3 and S4 of the manuscript.
 
 ## Result tables
 
@@ -36,6 +36,8 @@ The study simulates daily irrigation orders with a root-zone water balance (FAO-
 |---|---|
 | `grid_statistics.json` | Global results: field irrigation (km3 per year), savings, offset notice, ordering rules, climate classes, countries, other reference data, sensitivity. Lists hold the estimate and the 95% interval |
 | `grid_cells.csv.gz` | Field irrigation per grid cell (million m3 per year) |
+| `lead_over_average_rain.json` | Lead of the AI forecast over average rain for each form of delivery (Table 3) |
+| `gauge_satellite.json`, `era5_rain_only.json` | Gauge experiment with satellite rain; experiment with ERA5 and climatological ET0 for all users |
 | `gauge_statistics.json`, `gauge_ordering_rules.json` | Results at the rain gauges by region, climate class and ordering rule |
 | `gauges.csv.gz` | Gauges used, with field irrigation (mm per month) |
 | `ghcnh_stations.csv` | Stations of GHCN-hourly considered for the study |
