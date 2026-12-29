@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this code or these tables, please cite the manuscript and this repository."
+title: "AI weather forecasts, delivery notice and ordering rules in irrigation: code and result tables"
+type: software
+authors:
+  - family-names: "El-Naggar"
+    given-names: "Ahmed G."
+    affiliation: "IHE Delft Institute for Water Education, Delft, the Netherlands"
+    orcid: "https://orcid.org/0000-0003-3487-5326"
+version: "1.0.0"
+date-released: "2026-12-29"
+license: MIT
+repository-code: "https://github.com/El-Naggar8876/ai-forecast-irrigation-notice"
+keywords:
+  - irrigation scheduling
+  - canal irrigation
+  - weather forecast
+  - machine learning
+  - water balance

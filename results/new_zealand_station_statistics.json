@@ -1,0 +1,55 @@
+{
+ "2020": {
+  "n": 6,
+  "ai": "GenCast, ensemble mean",
+  "cost": 15.3,
+  "avg": 9.8,
+  "ph": 15.5,
+  "ai_": 14.6,
+  "pf": 16.8
+ },
+ "2022": {
+  "n": 6,
+  "ai": "GraphCast",
+  "cost": 22.4,
+  "avg": 12.3,
+  "ph": 22.4,
+  "ai_": 25.7,
+  "pf": 26.4
+ },
+ "2025\u20132026": {
+  "n": 4,
+  "ai": "AIFS",
+  "cost": 23.9,
+  "avg": 16.0,
+  "ph": 31.0,
+  "ai_": 34.4,
+  "pf": 27.7
+ },
+ "All": {
+  "n": 16,
+  "ai": "as above",
+  "cost": 20.0,
+  "avg": [
+   12.3,
+   8.8,
+   16.7
+  ],
+  "ph": [
+   21.9,
+   15.4,
+   29.0
+  ],
+  "ai_": [
+   23.7,
+   16.5,
+   31.0
+  ],
+  "pf": [
+   23.1,
+   18.0,
+   29.0
+  ]
+ },
+ "source": "02_Analysis/nz_stations/nz_station_summary.txt (run on the computer of A.G. El-Naggar, station data under licence)"
+}
